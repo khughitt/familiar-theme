@@ -120,6 +120,15 @@ test('roles may be empty, must be ids, no repeats', () => {
   assert.throws(() => parsed([member('a', ['default', 'a', 'a'])]), /roles repeats a/);
 });
 
+test('a member must declare roles even when it has none', () => {
+  const withoutRoles = member('b', []);
+  delete withoutRoles.roles;
+  assert.throws(
+    () => parsed([member('a', ['default']), withoutRoles]),
+    /member "b": roles must be an array of role ids \(found undefined\)/,
+  );
+});
+
 test('exactly one member holds default', () => {
   assert.throws(() => parsed([member('a', []), member('b', ['planner'])]), /no member holds the role "default"/);
   assert.throws(

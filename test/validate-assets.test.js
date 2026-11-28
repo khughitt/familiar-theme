@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { crc32, encodeRgba, LIMITS, validateThemePack } from 'familiar-theme';
+import { crc32, encodeRgba, LIMITS, pngSize, validateThemePack } from 'familiar-theme';
 import { assertDecodedTotal } from '../src/validate.js';
-import { writePack, TINY_PNG } from './helpers/fixture.js';
+import { writePack, writeWorldPack, TINY_PNG } from './helpers/fixture.js';
 
 const pack = (t) => {
   const dir = writePack();
@@ -43,6 +43,15 @@ test('CRC-valid-but-corrupt IDAT passes structure and fails decode, naming the f
   const dir = pack(t);
   writeFileSync(join(dir, 'sprites', 'pip', 'noise.png'), headerOnlyPng(1, 1));
   await rejects(dir, /sprites\/pip\/noise\.png.*(does not inflate|corrupt)/);
+});
+
+test('a locale PNG that passes preflight can still fail the decode pass', async (t) => {
+  const dir = writeWorldPack();
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const bytes = headerOnlyPng(1, 1);
+  assert.deepEqual(pngSize(bytes), { w: 1, h: 1 });
+  writeFileSync(join(dir, 'world', 'home.png'), bytes);
+  await rejects(dir, /world\/home\.png.*IDAT does not inflate/);
 });
 
 test('dimension caps fail from the header, before any inflate', async (t) => {
