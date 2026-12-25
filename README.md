@@ -18,6 +18,56 @@ makes the same check.
 
 Run this package's tests with `npm test`.
 
+## A minimal pack
+
+A pack is a directory holding `theme.yaml` and six PNG images for each member, one per
+state:
+
+```text
+my-theme/
+  theme.yaml
+  sprites/
+    pip/
+      idle.png            at rest
+      working.png         busy with a task
+      needs-input.png     waiting for your answer
+      needs-approval.png  waiting for your permission
+      error.png           something failed
+      done.png            finished
+```
+
+```yaml
+spec-version: 2
+id: my-theme
+label: My Theme
+rows: 4
+members:
+  - id: pip
+    label: Pip
+    roles: [default]
+    persona: a small, curious robot
+    asset-root: sprites/pip
+    animation:
+      kind: static
+    poses:
+      idle: standing still, eyes half closed
+      working: typing quickly
+      needs-input: looking at you, one hand raised
+      needs-approval: holding out a form
+      error: sparks from one antenna
+      done: arms up
+```
+
+Every field shown is required except `rows`, the height of the pet in terminal rows (12
+when absent). `members` is a list; add an entry and an image directory for each further
+character. Ids use lowercase words joined by hyphens, and each `asset-root` must end in
+`sprites/<member id>`. `persona` and `poses` are text for people: a description of the
+character and of each image. Exactly one member holds the `default` role; give the others
+`roles: []`.
+
+Check the pack with `familiar theme validate my-theme`. It stops at the first problem, so
+run it again after each fix. Then install it with `familiar theme add ./my-theme`.
+
 ## Descriptor (spec-version 2)
 
 `theme.yaml` starts with `spec-version: 2`; a pack at any other version is
