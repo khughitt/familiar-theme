@@ -1,10 +1,22 @@
 # familiar-theme
 
-The theme contract package: the shared protocol that `familiar` (engine) and
-`familiar-forge` (private) both depend on. Ships no art of its own.
+The theme format for [familiar](https://github.com/khughitt/familiar), which gives each
+coding-agent session a pet. This package defines what a theme pack holds, and reads and
+validates one. It ships no art.
 
-- Run tests: `npm test`
-- Pre-split history: https://github.com/khughitt/familiar-archive (private archive)
+**You do not need to install this to use familiar.** Familiar fetches it as a dependency.
+[Install familiar](https://github.com/khughitt/familiar#install), then
+[add a theme](https://github.com/khughitt/familiar#themes).
+
+Read on if you are writing a theme by hand or building a tool that reads one. It is a
+separate package so that theme makers and theme repositories can validate a pack without
+the familiar engine. For a complete example, see
+[familiar-cats](https://github.com/khughitt/familiar-cats), whose
+[workflow](https://github.com/khughitt/familiar-cats/blob/main/.github/workflows/validate.yml)
+validates the pack on every push. With familiar installed, `familiar theme validate <directory>`
+makes the same check.
+
+Run this package's tests with `npm test`.
 
 ## Descriptor (spec-version 2)
 
